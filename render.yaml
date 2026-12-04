@@ -1,0 +1,21 @@
+# Render Blueprint: creates the API service from this repo. Secrets are entered in the dashboard.
+services:
+  - type: web
+    name: finsight-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false   # paste your MongoDB Atlas connection string
+      - key: CLIENT_ORIGIN
+        sync: false   # your Vercel URL, e.g. https://finsight.vercel.app (no trailing slash)
