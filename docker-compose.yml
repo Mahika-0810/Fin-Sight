@@ -1,0 +1,34 @@
+# One command, any machine with Docker:   docker compose up --build
+# Then open http://localhost:8080  (or http://<this-computer's-ip>:8080 from a phone/tablet on the same Wi-Fi).
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on: [mongo]
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/finsight
+      # Set a real secret in a .env file next to this file (JWT_SECRET=...). The fallback is for local trials only.
+      JWT_SECRET: ${JWT_SECRET:-change-me-local-trial-only-0123456789abcdef}
+      # The browser talks to nginx on the same origin, so CORS is not exercised; list your URLs if you call the API directly.
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+      TRUST_PROXY: 1
+    ports:
+      - "5000:5000"   # direct API access (Postman, curl). Remove if you only use the web app.
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "8080:80"
+
+volumes:
+  mongo-data:

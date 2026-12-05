@@ -26,7 +26,7 @@ Built as a portfolio project with React, Express and MongoDB. It is not a financ
 | Backend | Node.js, Express, Mongoose, zod, JWT, bcryptjs, helmet |
 | Database | MongoDB |
 | Tests | Jest + supertest (backend), Node test runner (frontend utilities) |
-| Deploy | Vercel (frontend), Render (API), MongoDB Atlas |
+| Deploy | Vercel (frontend), Render (API), MongoDB Atlas, or Docker Compose |
 
 ## Architecture
 ```
@@ -61,6 +61,13 @@ npm run dev
 ```
 Open http://localhost:5173. `http://localhost:5000/api/health` should report `"database": "connected"`.
 
+## Run it on any device, and Postman
+- **One command anywhere:** `docker compose up --build`, then open http://localhost:8080 (works on Windows, macOS and Linux).
+- **Phone / tablet:** open `http://<your-computer-ip>:8080` (Docker) or `:5173` (dev) on the same Wi-Fi. When deployed over HTTPS it can be installed to the home screen like an app (PWA).
+- **Postman:** import `postman/FinSight.postman_collection.json` and a `postman/*.postman_environment.json`; Register once and the token is handled for you. Covers all 33 endpoints with tests.
+
+Details: [docs/devices-and-postman.md](docs/devices-and-postman.md)
+
 ## Try it (what to click)
 1. Log in as the demo user (or register). The dashboard fills in with the month's numbers, chart, categories, budgets and insights.
 2. **Transactions**: add one with the category on *Auto-detect* and the description "Swiggy dinner": it files under Dining. Search, filter and page.
@@ -84,7 +91,9 @@ Step-by-step for Atlas + Render + Vercel: [docs/deployment.md](docs/deployment.m
 ## Project layout
 ```
 backend/   Express API (routes -> controllers -> services -> models), tests, seed script
-frontend/  React app (pages, components, services, context)
+frontend/  React app (pages, components, services, context), PWA manifest + service worker
+postman/   Postman collection and environments
+docker-compose.yml  API + MongoDB + web (nginx) in one command
 docs/      architecture, database, API, security, deployment, sample CSV
 ```
 

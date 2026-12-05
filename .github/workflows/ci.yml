@@ -25,3 +25,12 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run build
+
+  postman:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Collection and environments are valid JSON
+        run: for f in postman/*.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"; done

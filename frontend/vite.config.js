@@ -19,6 +19,14 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    host: true, // listen on all interfaces so phones/tablets on the same Wi-Fi can open http://<your-ip>:5173
+    proxy: {
+      '/api': { target: 'http://localhost:5000', changeOrigin: true },
+    },
+  },
+  preview: {
+    port: 4173,
+    host: true,
     proxy: {
       '/api': { target: 'http://localhost:5000', changeOrigin: true },
     },

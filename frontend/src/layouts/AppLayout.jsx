@@ -7,7 +7,7 @@ import Topbar from '../components/Topbar.jsx';
 export default function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-ink-900">
+    <div className="min-h-screen min-h-[100dvh] bg-ink-900">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       <div className="lg:pl-64">
         <Topbar onMenu={() => setMenuOpen(true)} />

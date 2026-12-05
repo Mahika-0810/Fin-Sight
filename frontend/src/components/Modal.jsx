@@ -21,7 +21,7 @@ export default function Modal({ title, onClose, children, wide = false }) {
         aria-modal="true"
         aria-label={title}
         onMouseDown={(e) => e.stopPropagation()}
-        className={`card max-h-[90vh] w-full overflow-y-auto rounded-b-none p-5 sm:rounded-b-2xl ${wide ? 'max-w-2xl' : 'max-w-md'}`}
+        className={`card max-h-[90vh] max-h-[90dvh] w-full overflow-y-auto overscroll-contain rounded-b-none p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:rounded-b-2xl ${wide ? 'max-w-2xl' : 'max-w-md'}`}
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold text-white">{title}</h2>
